@@ -11,9 +11,15 @@
 		@if(Group != null)
 		{
 			<option value="-1">--- Выберите дисциплину ---</option>
-			@foreach(Discipline discipline in disciplines)
+			@* @foreach(Discipline discipline in disciplines)
 			{
 				<option value="@discipline.discipline_id">@discipline.discipline_name</option>
+			} *@
+			@foreach (Discipline discipline in disciplines)
+			{
+				if (DisciplineAlreadyInSchedule(ddr.discipline)) continue;
+				<option value="@discipline.discipline_id">@discipline.discipline_name</option>
+				<option value="-2">--- Для начала выберите группу ---</option>
 			}
 		}
 		else
@@ -37,10 +43,18 @@
 	[Parameter]
 	public EventCallback<Discipline> DisciplineChanged { get; set; }
 	List<Discipline> disciplines;
+	List<DisciplinesDirectionsRelation> ddr;
+
 
 	protected override void OnInitialized()
 	{
 		disciplines = Context.Disciplines.ToList();
+	}
+	protected override void OnParametersSet()
+	{
+		if (discipline < 0) discipline = Group != null ? -1 : -2;
+		if (Group != null && Group.Direction != null && Group.Direction.DDR != null)
+		ddr = Group.Direction.DDR.ToList();
 	}
 
 	bool DisciplineAlreadyInSchedule(int discipline)
@@ -52,11 +66,6 @@
 		.Where(d => d.discipline_id == discipline)
 		.First().number_of_lessons;
 		return schedule_count == number_of_lessons;
-	}
-
-	protected override void OnParametersSet()
-	{
-		if(discipline < 0)discipline = Group != null ? -1 : -2;
 	}
 
 	void SetDiscipline()
