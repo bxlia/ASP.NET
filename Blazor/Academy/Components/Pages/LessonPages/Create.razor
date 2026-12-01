@@ -17,7 +17,7 @@
 			<DataAnnotationsValidator />
 			<ValidationSummary class="text-danger" role="alert" />
 			<CBgroup @bind-Group="Group" Context="this.context"></CBgroup>
-			<CBdiscipline @bind-Discipline="Discipline" Context="this.context"></CBdiscipline> 
+			<CBdiscipline @bind-Discipline="Discipline" Group="Group" Context="this.context"></CBdiscipline> 
             <CBteacher @bind-Teacher="Teacher" Discipline="Discipline" Context="this.context"></CBteacher>
 			
 			<div class="mb-3">

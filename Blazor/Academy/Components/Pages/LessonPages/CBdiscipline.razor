@@ -15,11 +15,10 @@
 			{
 				<option value="@discipline.discipline_id">@discipline.discipline_name</option>
 			} *@
-			@foreach (Discipline discipline in disciplines)
+			@foreach (DisciplinesDirectionsRelation ddr in this.ddr)
 			{
-				if (DisciplineAlreadyInSchedule(ddr.discipline)) continue;
-				<option value="@discipline.discipline_id">@discipline.discipline_name</option>
-				<option value="-2">--- Для начала выберите группу ---</option>
+				if (DisciplineAlreadyInSchedule(ddr.discipline) || !AllRequirementsComplete(ddr.Discipline)) continue;
+				<option value="@ddr.discipline">@ddr.Discipline.discipline_name</option>
 			}
 		}
 		else
@@ -54,7 +53,7 @@
 	{
 		if (discipline < 0) discipline = Group != null ? -1 : -2;
 		if (Group != null && Group.Direction != null && Group.Direction.DDR != null)
-		ddr = Group.Direction.DDR.ToList();
+			ddr = Group.Direction.DDR.ToList();
 	}
 
 	bool DisciplineAlreadyInSchedule(int discipline)
@@ -66,6 +65,15 @@
 		.Where(d => d.discipline_id == discipline)
 		.First().number_of_lessons;
 		return schedule_count == number_of_lessons;
+	}
+
+	bool AllRequirementsComplete(Discipline discipline)
+	{
+		foreach (DependentDisciplines rd in discipline.RequiredDisciplines)
+		{
+			if (!DisciplineAlreadyInSchedule(rd.discipline)) return false;
+		}
+		return true;
 	}
 
 	void SetDiscipline()

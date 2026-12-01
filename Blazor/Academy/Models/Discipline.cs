@@ -9,14 +9,14 @@ namespace Academy.Models
 	{
 		[Key]
 		[Column(TypeName = "smallint")]
-		public short discipline_id { get; set; }
+		public int discipline_id { get; set; }
 
 		[Required]
 		public string discipline_name { get; set; }
 
 		[Required]
-		[Column("number_of_lessons")]
-		public byte number_of_lessons { get; set; }
+		[Column("number_of_lessons", TypeName = "TINYINT")]
+		public int number_of_lessons { get; set; }
 
 		//Navigation properties:
 		public ObservableCollection<TeachersDisciplinesRelation> TDR { get; } = new ObservableCollection<TeachersDisciplinesRelation>();
@@ -25,6 +25,6 @@ namespace Academy.Models
 		public ObservableCollection<DependentDisciplines> DependentDisciplines { get; } = new ObservableCollection<DependentDisciplines>();
 
 		[InverseProperty("Discipline")]
-		public ObservableCollection<RequiredDisciplines> RequiredDisciplines { get; } = new ObservableCollection<RequiredDisciplines>();
+		public ObservableCollection<DependentDisciplines> RequiredDisciplines { get; } = new ObservableCollection<DependentDisciplines>();
 	}
 }

@@ -10,11 +10,11 @@ namespace Academy.Models
 	{
 		[Column("teacher", TypeName = "smallint")]
 		[ForeignKey(nameof(Teacher))]
-		public short teacher {  get; set; }
+		public int teacher {  get; set; }
 
 		[Column("discipline", TypeName = "smallint")]
 		[ForeignKey(nameof(Discipline))]
-		public short discipline { get; set; }
+		public int discipline { get; set; }
 
 		//Navigation properties:
 

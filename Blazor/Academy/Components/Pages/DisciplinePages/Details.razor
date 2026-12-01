@@ -9,94 +9,92 @@
 <h1>Details</h1>
 
 <div>
-    <h2>Discipline</h2>
-    <hr />
-    @if (discipline is null)
-    {
-        <p><em>Loading...</em></p>
-    }
-    else {
-        <dl class="row">
-            <dt class="col-sm-2">discipline_name</dt>
-            <dd class="col-sm-10">@discipline.discipline_name</dd>
-            <dt class="col-sm-2">number_of_lessons</dt>
-            <dd class="col-sm-10">@discipline.number_of_lessons</dd>
-            <dt class="col-sm-2">discipline_id</dt>
-            <dd class="col-sm-10">@discipline.discipline_name</dd>
-        </dl>
-        @* <div>
+	<h2>Discipline</h2>
+	<hr />
+	@if (discipline is null)
+	{
+		<p><em>Loading...</em></p>
+	}
+	else
+	{
+		<dl class="row">
+			<dt class="col-sm-2">discipline_name</dt>			<dd class="col-sm-10">@discipline.discipline_name</dd>
+			<dt class="col-sm-2">number_of_lessons</dt>			<dd class="col-sm-10">@discipline.number_of_lessons</dd>
+			<dt class="col-sm-2">discipline_id</dt>				<dd class="col-sm-10">@discipline.discipline_name</dd>
+		</dl>
+		@* <div>
             <a href="@($"/disciplines/edit?discipline_id={discipline.discipline_id}")">Edit</a> |
             <a href="@($"/disciplines")">Back to List</a>
         </div> *@
-        <div class="adjacent-disciplines">
-            <div>
-                <h5>Требуемые дисциплины</h5>
-                @if (discipline.RequiredDisciplines != null)
-                {
-                    <ul>
-                        @foreach (RequiredDisciplines rd in discipline.RequiredDisciplines)
-                        {
-                            <li>
-                                <a href=@($"/Disciplines/details?discipline_id={rd.discipline}")>
-                                    @rd.RequiredDiscipline.discipline_name
-                                </a>
-                            </li>
-                        }
-                    </ul>
-                }
-            </div>
-            <div>
-                <h5>Зависимые дисциплины</h5>
-                @if (discipline.DependentDisciplines != null)
-                {
-                    <ul>
-                        @foreach(DependentDisciplines dd in discipline.DependentDisciplines)
-                        {
-                            <li>
-                                <a href=@($"/Disciplines/details?discipline_id={dd.Discipline.discipline_id}")>
-                                    @dd.DependentDiscipline.discipline_name
-                                </a>
-                            </li>
-                        }
-                    </ul>
-                }
-            </div>
-        </div>
-        <hr />
-        <h3>Преподаватели @(discipline.TDR.Count)</h3>
-        <ul>
-            @foreach(TeachersDisciplinesRelation tdr in discipline.TDR)
-            {
-                <li>
-                    <a href=@($"/Teachers/details?teacher_id={tdr.teacher}")>
-                        @tdr.Teacher.full_name
-                    </a>
-                </li>
-            }
-        </ul>
-    }
+		<div class="adjacent-disciplines">
+			<div>
+				<h5>Требуемые дисциплины</h5>
+				@if (discipline.RequiredDisciplines != null)
+				{
+					<ul>
+						@foreach (DependentDisciplines rd in discipline.RequiredDisciplines)
+						{
+							<li>
+								<a href=@($"/Disciplines/details?discipline_id={rd.discipline}")>
+									@rd.Discipline.discipline_name
+								</a>
+							</li>
+						}
+					</ul>
+				}
+			</div>
+			<div>
+				<h5>Зависимые дисциплины</h5>
+				@if (discipline.DependentDisciplines != null)
+				{
+					<ul>
+						@foreach (DependentDisciplines dd in discipline.DependentDisciplines)
+						{
+							<li>
+								<a href=@($"/Disciplines/details?discipline_id={dd.DependentDiscipline.discipline_id}")>
+									@dd.DependentDiscipline.discipline_name
+								</a>
+							</li>
+						}
+					</ul>
+				}
+			</div>
+		</div>
+		<hr />
+		<h3>Преподаватели @(discipline.TDR.Count)</h3>
+		<ul>
+			@foreach (TeachersDisciplinesRelation tdr in discipline.TDR)
+			{
+				<li>
+					<a href=@($"/Teachers/details?teacher_id={tdr.teacher}")>
+						@tdr.Teacher.full_name
+					</a>
+				</li>
+			}
+		</ul>
+	}
 </div>
 
 @code {
-    private Discipline? discipline;
+	private Discipline? discipline;
 
-    [SupplyParameterFromQuery]
-    private int discipline_id { get; set; }
+	[SupplyParameterFromQuery]
+	private int discipline_id { get; set; }
 
-    protected override async Task OnInitializedAsync()
-    {
-        using var context = DbFactory.CreateDbContext();
-        discipline = await context.Disciplines.Include(d => d.TDR).
-        ThenInclude(tdr => tdr.Teacher).
-        Include(d => d.DependentDisciplines).
-        ThenInclude(dd => dd.DependentDiscipline).
-        Include(d => d.RequiredDisciplines).
-        ThenInclude(rd => rd.RequiredDiscipline).
-        FirstOrDefaultAsync(m => m.discipline_id == discipline_id);
+	protected override async Task OnInitializedAsync()
+	{
+		using var context = DbFactory.CreateDbContext();
+		discipline = await context.Disciplines.Include(d => d.TDR).
+		ThenInclude(tdr => tdr.Teacher).
+		Include(d => d.DependentDisciplines).
+		ThenInclude(dd => dd.DependentDiscipline).
+		Include(d => d.RequiredDisciplines).
+		ThenInclude(rd => rd.Discipline).
+		FirstOrDefaultAsync(m => m.discipline_id == discipline_id);
 
-        if (discipline is null)
-        {
-            NavigationManager.NavigateTo("notfound");
-        }
-    }
+		if (discipline is null)
+		{
+			NavigationManager.NavigateTo("notfound");
+		}
+	}
 }

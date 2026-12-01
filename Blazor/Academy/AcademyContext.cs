@@ -22,7 +22,7 @@ public class AcademyContext(DbContextOptions<AcademyContext> options) : DbContex
 
         modelBuilder.Entity<Academy.Models.Discipline>()
             .HasMany(d => d.RequiredDisciplines)
-            .WithOne(rd => rd.Discipline)
-            .HasForeignKey(rd => rd.discipline);
+            .WithOne(rd => rd.DependentDiscipline)
+            .HasForeignKey(rd => rd.dependent_discipline);
 	}
 }

@@ -7,7 +7,7 @@ namespace Academy.Models
 	{
 		[Key]
 		[Column(TypeName = "smallint")]
-		public short teacher_id { get; set; }
+		public int teacher_id { get; set; }
 
 		[Required]
 		public DateOnly work_since { get; set; }

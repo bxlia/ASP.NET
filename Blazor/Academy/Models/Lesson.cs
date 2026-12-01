@@ -17,12 +17,12 @@ namespace Academy.Models
 		[Required]
 		[Column(TypeName = "smallint")]
 		[ForeignKey(nameof(Discipline))]
-		public short discipline { get; set; }
+		public int discipline { get; set; }
 
 		[Required]
 		[Column(TypeName = "smallint")]
 		[ForeignKey(nameof(Teacher))]
-		public short teacher { get; set; }
+		public int teacher { get; set; }
 
 		[Required]
 		public DateOnly date { get; set; }
