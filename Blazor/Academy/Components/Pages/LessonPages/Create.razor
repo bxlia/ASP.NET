@@ -16,7 +16,7 @@
 		<EditForm method="post" Model="Lesson" OnValidSubmit="AddLesson" FormName="create" Enhance>
 			<DataAnnotationsValidator />
 			<ValidationSummary class="text-danger" role="alert" />
-			<CBgroup @bind-Group="Group" Context="this.context"></CBgroup>
+			<CBgroup @bind-Group="Group" @bind-Lesson="Lesson" Context="this.context"></CBgroup>
 			<CBdiscipline @bind-Discipline="Discipline" Group="Group" Context="this.context"></CBdiscipline> 
             <CBteacher @bind-Teacher="Teacher" Discipline="Discipline" Context="this.context"></CBteacher>
 			
@@ -61,12 +61,16 @@
 		Lesson ??= new();
 		context = DbFactory.CreateDbContext();
 	}
+	protected override void OnParametersSet()
+	{
+		if(Group != null)Lesson.time = Group.start_time.Value;
+	}
 
 	// To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
 	private async Task AddLesson()
 	{
 		using var context = DbFactory.CreateDbContext();
-		context.Schedule.Add(Lesson);
+		//context.Schedule.Add(Lesson);
 		await context.SaveChangesAsync();
 		NavigationManager.NavigateTo("/lessons");
 
