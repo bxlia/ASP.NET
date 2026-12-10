@@ -55,7 +55,7 @@
 
 
         string query =
-        $"SET DATEFIRST 1; SELECT dbo.GetNextLearningDate(N'{Group.group_name.Trim()}', N'{Lesson.date}') AS VALUE";
+        $"SET DATEFIRST 1; SELECT dbo.GetNextLearningDate(N'{Group.group_name.Trim()}', N'{Lesson.date.ToString("yyyy-MM-dd")}') AS VALUE";
 
         Lesson.date = Context.Database.SqlQueryRaw<DateOnly>(query).AsEnumerable()
         .First();
